@@ -1,0 +1,57 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block title %}Dashboard - School Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=1" />
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="welcome-section">
+            <h1>Welcome to Dashboard</h1>
+            <p id="user-info">Loading user information...</p>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div id="no-role-message" class="welcome-card" style="display: none;">
+            <div class="welcome-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <h2>Welcome to the System!</h2>
+            <p>Your account has been created successfully. Please wait for an administrator to assign you a role to access additional features.</p>
+            <div class="welcome-info">
+                <p><strong>What's next?</strong></p>
+                <ul>
+                    <li>Contact your administrator to get proper role assignment</li>
+                    <li>Once assigned, you'll have access to relevant system features</li>
+                    <li>Check back later or refresh the page after role assignment</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="with-role-content" class="dashboard-grid" style="display: none;">
+            <div class="dashboard-card">
+                <h3>Role & Permissions</h3>
+                <p id="role-info">Loading...</p>
+                <div id="permissions-list"></div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Quick Actions</h3>
+                <p>Additional features will be available based on your role and permissions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard/home.js' %}?v=2"></script>
+{% endblock %}
